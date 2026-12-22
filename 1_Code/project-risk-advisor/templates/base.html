@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Project Intelligence{% if a %} - {{ a.project }}{% endif %}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232f5bea%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-size=%2213%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22700%22%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body><div class="layout">
+<aside class="side">
+  <div class="brand"><div class="logo">AI</div><div><b>AI Project Intelligence</b><small>Project Intelligence &amp; Risk Advisor</small></div></div>
+  <h4>WORKSPACE</h4>
+  <nav>{% for ep, label, ico in pages %}<a href="{{ url_for(ep) }}" class="{{ 'on' if active == ep }}"><span class="ico">{{ ico }}</span>{{ label }}</a>{% endfor %}</nav>
+  <div class="tip"><b>Spot risks early.</b>Every answer is grounded in your uploaded documents.</div>
+</aside>
+<div class="main">
+  <div class="top">
+    <form class="search" method="get" action="{{ url_for('assistant') }}"><input name="q" placeholder="Ask the AI assistant about your project and press Enter..." aria-label="Ask the AI assistant"></form>
+    <div>
+      {% if kb %}<span class="pill">Documents: {{ kb.documents|length }}</span>
+      <form class="inline" method="post" action="{{ url_for('reanalyse') }}"><button class="primary" title="Run all agents again">▶ Run Analysis</button></form>{% endif %}
+      <a class="btn" href="{{ url_for('upload_page') }}">⇪ Upload Documents</a>
+    </div>
+  </div>
+  <div class="content">
+    {% if a %}<div class="crumb">Projects &rsaquo; {{ title }}</div>
+    <div class="head"><div><h1>{{ a.project }} <span class="active-dot">● Active</span></h1>
+    <div class="meta">Last analysed: {{ s.analysed_at }} · Analysis date (latest document date): {{ a.analysis_date }} · {{ kb.documents|length }} source document(s)</div></div>
+    {% block actions %}{% endblock %}</div>{% endif %}
+    {% if error %}<div class="error" id="error">{{ error }}</div>{% endif %}
+    {% if note %}<div class="note">{{ note }}</div>{% endif %}
+    {% block body %}{% endblock %}
+  </div>
+</div></div>
+{% block script %}{% endblock %}
+</body></html>

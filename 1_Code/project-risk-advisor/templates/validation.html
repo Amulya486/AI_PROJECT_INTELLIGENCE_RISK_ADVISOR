@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% set title = "Validation" %}
+{% block body %}
+<div class="card" id="validation"><h2>Validation</h2><p class="sub">Milestone 2 task 4: agent outputs vs expected answers (sample project in PDF, DOCX, TXT, CSV). Milestone 3 task 4: assistant accuracy and relevance on three sample projects. Milestone 4: incremental upload of the FestFlow weekly updates, checked step by step.</p>
+<form method="post" action="{{ url_for('run_validation') }}"><button class="primary">▶ Run validation</button></form></div>
+{% if m2 %}<div class="grid g4 section-gap" style="grid-template-columns:repeat(5,1fr)">
+  <div class="card kpi"><div class="l">Agent checks (M2)</div><div class="v">{{ m2.passed }}/{{ m2.total }}</div></div>
+  <div class="card kpi"><div class="l">Incremental upload (M4)</div><div class="v">{{ m4.passed }}/{{ m4.total }}</div><div class="s">{{ 100 * m4.passed // m4.total }}% · FestFlow week 6 → 7 → 8</div></div>
+  <div class="card kpi"><div class="l">Assistant accuracy (M3)</div><div class="v">{{ m3.accuracy }}%</div><div class="s">{{ m3.correct_answers }}/{{ m3.answerable }} answers contain the right facts</div></div>
+  <div class="card kpi"><div class="l">Assistant relevance (M3)</div><div class="v">{{ m3.relevance }}%</div><div class="s">answers cite the right document</div></div>
+  <div class="card kpi"><div class="l">No guessing (M3)</div><div class="v">{{ m3.no_guessing }}%</div><div class="s">{{ m3.refused }}/{{ m3.out_of_scope }} out-of-scope questions refused</div></div>
+</div>
+<div class="card section-gap"><h2>Assistant questions</h2><table><tr><th>Project</th><th>Question</th><th>Type</th><th>Accuracy</th><th>Relevance</th><th>Answer (first line)</th></tr>
+{% for r in m3.rows %}<tr><td class="n">{{ r.project }}</td><td>{{ r.question }}</td><td class="n">{{ r.type }}</td><td><span class="badge {{ 'Done' if r.accuracy else 'Open' }}">{{ "PASS" if r.accuracy else "FAIL" }}</span></td><td><span class="badge {{ 'Done' if r.relevance else 'Open' }}">{{ "PASS" if r.relevance else "FAIL" }}</span></td><td>{{ r.answer|md }}</td></tr>{% endfor %}</table></div>
+<div class="card section-gap" id="incremental"><h2>Incremental upload (Milestone 4)</h2><p class="sub">Start documents, then ADD the week 7 and week 8 updates, then add week 8 again (must not duplicate)</p><table><tr><th>Step</th><th>Check</th><th>Result</th></tr>
+{% for r in m4.rows %}<tr><td class="n">{{ r.step }}</td><td>{{ r.check }}{% if r.detail %}<small>{{ r.detail }}</small>{% endif %}</td><td><span class="badge {{ 'Done' if r.passed else 'Open' }}">{{ "PASS" if r.passed else "FAIL" }}</span></td></tr>{% endfor %}</table></div>
+<div class="card section-gap"><h2>Agent checks (Milestone 1 and 2)</h2><table><tr><th>Area</th><th>Check</th><th>Result</th></tr>
+{% for r in m2.rows %}<tr><td>{{ r.group }}</td><td>{{ r.check }}{% if r.detail %}<small>{{ r.detail }}</small>{% endif %}</td><td><span class="badge {{ 'Done' if r.passed else 'Open' }}">{{ "PASS" if r.passed else "FAIL" }}</span></td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

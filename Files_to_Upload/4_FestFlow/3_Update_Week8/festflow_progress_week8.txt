@@ -1,0 +1,31 @@
+FestFlow Progress Update - Week 8
+Date: 2027-01-29
+Prepared by: Rahul (team lead)
+
+Summary:
+- The cloud server is ready and the payment gateway account is approved.
+- The e-pass screen and the coordinator event editor are finished.
+- M2 Student mobile app with e-pass is due on 5 February, during the internal exams.
+
+Completed:
+- Rahul set up the cloud server.
+- The accounts office approved the payment gateway account for paid workshops.
+- Ananya finished the e-pass screen.
+- Vikram finished the coordinator login and event editor.
+- Vikram showed the event editor to the cultural secretary.
+- Rahul finished the notification service.
+
+In Progress:
+- Ananya is building the push notifications and the QR scanner for volunteers.
+- Vikram is building the volunteer assignment page.
+- Rahul is building paid workshop registration.
+
+Blockers:
+- Sponsor logo files from three sponsors are still pending, so the sponsor screen cannot be finished.
+
+Risks:
+- Internal exams from 1 to 6 February may delay work in the week before M2.
+
+Next Steps:
+- Ananya will start the QR scanner for volunteers by 2027-02-01.
+- Sameer will run the first load test on the cloud server by 2027-02-03.

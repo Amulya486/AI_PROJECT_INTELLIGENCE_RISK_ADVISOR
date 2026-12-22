@@ -1,0 +1,32 @@
+FestFlow Progress Update - Week 7
+Date: 2027-01-22
+Prepared by: Rahul (team lead)
+
+Summary:
+- M1 Registration API and database is complete.
+- Cloud hosting is approved, so the cloud server setup has started.
+- A new problem came up: the payment gateway account for paid workshops.
+
+Completed:
+- The IT department approved hosting on the college cloud server.
+- Rahul finished the e-pass QR code service.
+- Ananya finished the event registration screen.
+- Meera finished the coordinator portal designs.
+- Sameer finished API testing.
+- Rahul sent the payment gateway form to the accounts office.
+- Ananya started the e-pass screen.
+
+In Progress:
+- Rahul is setting up the cloud server and the notification service.
+- Ananya is building the e-pass screen.
+- Vikram is building the coordinator login and event editor.
+
+Blockers:
+- The payment gateway account for paid workshops is still pending with the accounts office, so paid workshop registration cannot open.
+
+Risks:
+- Internal semester exams (1 to 6 February) fall just before M2 on 5 February.
+
+Next Steps:
+- Vikram will start the volunteer assignment page by 2027-01-28.
+- Decide whether results are published on the app home screen or on a separate results page.

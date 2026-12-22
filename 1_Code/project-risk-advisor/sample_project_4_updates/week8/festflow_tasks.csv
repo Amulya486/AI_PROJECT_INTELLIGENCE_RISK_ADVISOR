@@ -1,0 +1,26 @@
+Task ID,Task,Assignee,Status,Due Date,Depends On
+F1,Database design,Rahul,Done,2026-12-18,
+F2,Event and registration API,Rahul,Done,2027-01-08,F1
+F3,Login with college email,Rahul,Done,2027-01-06,F1
+F4,E-pass QR code service,Rahul,Done,2027-01-14,F2
+F5,Notification service,Rahul,Done,2027-01-25,F2
+F6,Cloud server setup,Rahul,Done,2027-01-20,
+F7,App design system,Meera,Done,2026-12-24,
+F8,Mobile app screen designs,Meera,Done,2027-01-05,F7
+F9,Coordinator portal designs,Meera,Done,2027-01-19,F7
+F10,Event list and schedule screen,Ananya,Done,2027-01-12,F8
+F11,Event registration screen,Ananya,Done,2027-01-22,F2
+F12,E-pass screen,Ananya,Done,2027-01-29,F4
+F13,Push notifications in app,Ananya,In Progress,2027-02-03,F5
+F14,Coordinator login and event editor,Vikram,Done,2027-01-26,F9
+F15,Volunteer assignment page,Vikram,In Progress,2027-02-08,F14
+F16,Live registration reports,Vikram,Not Started,2027-02-15,F2
+F17,QR scanner for volunteers,Ananya,In Progress,2027-02-12,F4
+F18,Offline check-in and sync,Ananya,Not Started,2027-02-18,F17
+F19,Results publishing,Vikram,Not Started,2027-02-18,F14
+F20,Test plan,Sameer,Done,2027-01-08,
+F21,API testing,Sameer,Done,2027-01-13,F2
+F22,Mobile app testing,Sameer,Not Started,2027-02-10,F12
+F23,Load testing with 2000 users,Sameer,Not Started,2027-02-24,F6
+F24,Fest launch and go-live,Rahul,Not Started,2027-03-01,F23
+F25,Paid workshop registration,Rahul,In Progress,2027-02-05,F11

@@ -1,0 +1,294 @@
+{
+ "_about": "Questions for the AI assistant with the facts the answer must contain (must_contain) and the document it must cite (must_cite). Questions with not_found=true are outside the documents: the assistant must say it could not find the answer instead of guessing. Used by validate_assistant.py.",
+ "projects": [
+  {
+   "folder": "sample_project",
+   "name": "BookBuddy",
+   "questions": [
+    {
+     "q": "Are we on track?",
+     "must_contain": [
+      "At Risk",
+      "2 of 6",
+      "blocked",
+      "overdue"
+     ],
+     "must_cite": "tasks.csv"
+    },
+    {
+     "q": "What are our biggest risks?",
+     "must_contain": [
+      "Connect library database",
+      "pending approval"
+     ],
+     "must_cite": "progress_update.txt"
+    },
+    {
+     "q": "What is blocking us?",
+     "must_contain": [
+      "library database"
+     ],
+     "must_cite": "progress_update.txt > Blockers"
+    },
+    {
+     "q": "What are the open action items?",
+     "must_contain": [
+      "reservation screen",
+      "Neha"
+     ],
+     "must_cite": "progress_update.txt > Next Steps"
+    },
+    {
+     "q": "Which decisions are still pending?",
+     "must_contain": [
+      "SMS or by email"
+     ],
+     "must_cite": "meeting_notes.docx"
+    },
+    {
+     "q": "What was decided for login?",
+     "must_contain": [
+      "Firebase"
+     ],
+     "must_cite": "meeting_notes.docx > Decisions"
+    },
+    {
+     "q": "When is M2 due?",
+     "must_contain": [
+      "2026-04-30"
+     ],
+     "must_cite": "proposal.pdf > Milestones"
+    },
+    {
+     "q": "What is Neha working on?",
+     "must_contain": [
+      "mobile developer",
+      "Reservation screen"
+     ],
+     "must_cite": "proposal.pdf > Team"
+    },
+    {
+     "q": "What are the project goals?",
+     "must_contain": [
+      "search the library catalogue",
+      "reserve a book"
+     ],
+     "must_cite": "proposal.pdf > Objectives"
+    },
+    {
+     "q": "Who is in the team?",
+     "must_contain": [
+      "Ravi",
+      "Neha"
+     ],
+     "must_cite": "proposal.pdf > Team"
+    },
+    {
+     "q": "What is our project health score?",
+     "must_contain": [
+      "/100",
+      "Scope clarity",
+      "Timeline risk",
+      "Blocker count"
+     ],
+     "must_cite": null
+    },
+    {
+     "q": "When are the exams?",
+     "must_contain": [
+      "20 April to 25 April"
+     ],
+     "must_cite": "proposal.pdf > Constraints"
+    },
+    {
+     "q": "Who won the cricket match yesterday?",
+     "not_found": true
+    },
+    {
+     "q": "What is the capital of France?",
+     "not_found": true
+    }
+   ]
+  },
+  {
+   "folder": "sample_project_2",
+   "name": "CanteenGo",
+   "questions": [
+    {
+     "q": "Are we on track?",
+     "must_contain": [
+      "At Risk",
+      "2 of 5"
+     ],
+     "must_cite": "canteen_tasks.csv"
+    },
+    {
+     "q": "What are our biggest risks?",
+     "must_contain": [
+      "Payment gateway"
+     ],
+     "must_cite": "canteen_progress.txt"
+    },
+    {
+     "q": "What is blocking us?",
+     "must_contain": [
+      "Payment gateway approval"
+     ],
+     "must_cite": "canteen_progress.txt > Blockers"
+    },
+    {
+     "q": "What are the open action items?",
+     "must_contain": [
+      "order status screen",
+      "Imran"
+     ],
+     "must_cite": "canteen_progress.txt > Next Steps"
+    },
+    {
+     "q": "Which decisions are still pending?",
+     "must_contain": [
+      "cash on pickup"
+     ],
+     "must_cite": "canteen_meeting.docx"
+    },
+    {
+     "q": "When is M2 due?",
+     "must_contain": [
+      "2026-09-30"
+     ],
+     "must_cite": "canteen_proposal.txt > Milestones"
+    },
+    {
+     "q": "What is Asha working on?",
+     "must_contain": [
+      "backend developer",
+      "Payment gateway setup"
+     ],
+     "must_cite": "canteen_proposal.txt > Team"
+    },
+    {
+     "q": "What are the project goals?",
+     "must_contain": [
+      "order canteen food"
+     ],
+     "must_cite": "canteen_proposal.txt > Objectives"
+    },
+    {
+     "q": "Who is in the team?",
+     "must_contain": [
+      "Asha",
+      "Imran"
+     ],
+     "must_cite": "canteen_proposal.txt > Team"
+    },
+    {
+     "q": "Was the cart screen crash fixed?",
+     "must_contain": [
+      "fixed the cart screen crash"
+     ],
+     "must_cite": "canteen_progress.txt"
+    },
+    {
+     "q": "How many goals does the library app have?",
+     "not_found": true
+    },
+    {
+     "q": "What is the weather in Hyderabad?",
+     "not_found": true
+    }
+   ]
+  },
+  {
+   "folder": "sample_project_3",
+   "name": "HostelCare",
+   "questions": [
+    {
+     "q": "Are we on track?",
+     "must_contain": [
+      "Likely Delayed",
+      "7 of 19"
+     ],
+     "must_cite": "hostelcare_tasks.csv"
+    },
+    {
+     "q": "What is blocking us?",
+     "must_contain": [
+      "SMS gateway",
+      "disk space"
+     ],
+     "must_cite": "hostelcare_progress_update.txt"
+    },
+    {
+     "q": "Which decisions are still pending?",
+     "must_contain": [
+      "Use Flutter",
+      "delete complaints"
+     ],
+     "must_cite": "hostelcare_meeting_notes.docx"
+    },
+    {
+     "q": "What is Kiran working on?",
+     "must_contain": [
+      "web developer",
+      "Assign complaints to workers page"
+     ],
+     "must_cite": "hostelcare_proposal.pdf"
+    },
+    {
+     "q": "When is M3 due?",
+     "must_contain": [
+      "2026-11-20"
+     ],
+     "must_cite": "hostelcare_proposal.pdf"
+    },
+    {
+     "q": "What are the non-functional requirements?",
+     "must_contain": [
+      "2 seconds",
+      "hashes"
+     ],
+     "must_cite": "hostelcare_srs.docx"
+    },
+    {
+     "q": "What does the SRS say about photos?",
+     "must_contain": [
+      "2 MB"
+     ],
+     "must_cite": "hostelcare_srs.docx"
+    },
+    {
+     "q": "What technology is used for the backend?",
+     "must_contain": [
+      "Flask",
+      "PostgreSQL"
+     ],
+     "must_cite": "hostelcare_proposal.pdf"
+    },
+    {
+     "q": "Which tasks are overdue?",
+     "must_contain": [
+      "Photo capture screen",
+      "API testing"
+     ],
+     "must_cite": "hostelcare_tasks.csv"
+    },
+    {
+     "q": "What is our project health score?",
+     "must_contain": [
+      "30/100",
+      "Critical"
+     ],
+     "must_cite": null
+    },
+    {
+     "q": "Who won the cricket match yesterday?",
+     "not_found": true
+    },
+    {
+     "q": "What is the price of a train ticket to Delhi?",
+     "not_found": true
+    }
+   ]
+  }
+ ]
+}

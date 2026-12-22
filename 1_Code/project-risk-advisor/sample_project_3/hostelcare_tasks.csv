@@ -1,0 +1,20 @@
+Task ID,Task,Assignee,Status,Due Date,Depends On
+H1,Database design,Arjun,Done,2026-09-21,
+H2,Complaint API,Arjun,Done,2026-10-02,H1
+H3,Login with university email,Arjun,Done,2026-10-05,H1
+H4,Photo upload API,Arjun,In Progress,2026-10-30,H2
+H5,SMS notification service,Arjun,Blocked,2026-11-02,H2
+H6,Student login screen,Priya,Done,2026-10-09,H3
+H7,Raise complaint screen,Priya,Done,2026-10-16,H2
+H8,My complaints list screen,Priya,In Progress,2026-10-28,H7
+H9,Photo capture screen,Priya,Not Started,2026-10-24,H4
+H10,In-app notifications,Priya,Not Started,2026-11-04,H5
+H11,Warden login and dashboard layout,Kiran,Done,2026-10-20,H3
+H12,Assign complaints to workers page,Kiran,In Progress,2026-11-06,H2
+H13,Monthly reports by block,Kiran,Not Started,2026-11-13,H12
+H14,Export reports as PDF,Kiran,Not Started,2026-11-17,H13
+H15,Test plan and test cases,Sneha,Done,2026-10-12,
+H16,API testing,Sneha,In Progress,2026-10-23,H2
+H17,Mobile app testing,Sneha,Not Started,2026-11-10,H8
+H18,User acceptance testing with wardens,Sneha,Not Started,2026-11-18,H13
+H19,Final demo to the hostel committee,Arjun,Not Started,2026-11-25,H18

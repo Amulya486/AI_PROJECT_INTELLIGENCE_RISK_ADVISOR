@@ -1,0 +1,32 @@
+{
+  "_about": "Correct answers for sample_project, written by hand from the 4 sample files. validate.py compares the agents' output with these.",
+  "documents": {
+    "proposal.pdf":        {"file_type": "pdf",  "doc_type": "proposal"},
+    "meeting_notes.docx":  {"file_type": "docx", "doc_type": "meeting_notes"},
+    "progress_update.txt": {"file_type": "txt",  "doc_type": "progress_report"},
+    "tasks.csv":           {"file_type": "csv",  "doc_type": "task_list"}
+  },
+  "search": {"question": "Why is the database blocked?", "top_result_contains": "pending approval"},
+  "scope": {
+    "goals": ["search the library catalogue", "reserve a book"],
+    "milestones": {"M1 Search API": "2026-04-10", "M2 Mobile app with reservations": "2026-04-30"},
+    "roles": {"Ravi": "backend developer", "Neha": "mobile developer"}
+  },
+  "risks": {
+    "must_find": ["T2 'Connect library database' is blocked", "T6 'App icon and splash screen' is overdue",
+                  "T4 'Reservation screen' depends on T2", "pending approval", "exams"],
+    "forecast_status": "At Risk"
+  },
+  "blockers": {
+    "action_items": [
+      {"owner": "Ravi", "contains": "email the librarian", "status": "Done"},
+      {"owner": "Neha", "contains": "fix the login screen bug", "status": "Done"},
+      {"owner": "Neha", "contains": "start the reservation screen", "status": "Open"}
+    ],
+    "pending_decisions": ["SMS or by email"],
+    "issues": [
+      {"contains": "library database", "status": "Open"},
+      {"contains": "bug in the login screen", "status": "Resolved"}
+    ]
+  }
+}

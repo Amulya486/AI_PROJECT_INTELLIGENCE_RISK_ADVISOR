@@ -1,0 +1,95 @@
+{
+ "_about": "Milestone 4 - expected results of the incremental upload on FestFlow. Step 1 builds the knowledge base from sample_project_4 (week 6); steps 2 and 3 ADD the week 7 and week 8 update folders. Used by validate_incremental.py.",
+ "project": "FestFlow",
+ "steps": [
+  {
+   "name": "Start (week 6)",
+   "folder": "sample_project_4",
+   "documents": 5,
+   "health": 40,
+   "label": "Critical",
+   "forecast": "Likely Delayed",
+   "tasks_done": "7 of 24",
+   "open_issue_contains": [
+    "college cloud server"
+   ],
+   "pending_decisions": 3
+  },
+  {
+   "name": "Add week 7 update",
+   "folder": "sample_project_4_updates/week7",
+   "documents": 7,
+   "added": [
+    "festflow_meeting_week7.docx",
+    "festflow_progress_week7.txt"
+   ],
+   "replaced": [
+    "festflow_tasks.csv"
+   ],
+   "health": 64,
+   "label": "Needs attention",
+   "forecast": "At Risk",
+   "tasks_done": "11 of 25",
+   "resolved_contains": [
+    "college cloud server"
+   ],
+   "new_issue_contains": [
+    "payment gateway"
+   ],
+   "decided_contains": [
+    "sponsor logos",
+    "paid workshops"
+   ],
+   "done_action_contains": [
+    "finish API testing"
+   ],
+   "pending_decisions": 2
+  },
+  {
+   "name": "Add week 8 update",
+   "folder": "sample_project_4_updates/week8",
+   "documents": 9,
+   "added": [
+    "festflow_meeting_week8.docx",
+    "festflow_progress_week8.txt"
+   ],
+   "replaced": [
+    "festflow_tasks.csv"
+   ],
+   "health": 70,
+   "label": "Needs attention",
+   "forecast": "At Risk",
+   "tasks_done": "15 of 25",
+   "resolved_contains": [
+    "payment gateway"
+   ],
+   "new_issue_contains": [
+    "Sponsor logo"
+   ],
+   "decided_contains": [
+    "separate results page",
+    "volunteers sign in"
+   ],
+   "done_action_contains": [
+    "set up the cloud server"
+   ],
+   "pending_decisions": 0
+  },
+  {
+   "name": "Add the week 8 update again",
+   "folder": "sample_project_4_updates/week8",
+   "documents": 9,
+   "added": [],
+   "replaced": [
+    "festflow_meeting_week8.docx",
+    "festflow_progress_week8.txt",
+    "festflow_tasks.csv"
+   ],
+   "health": 70,
+   "label": "Needs attention",
+   "forecast": "At Risk",
+   "tasks_done": "15 of 25",
+   "pending_decisions": 0
+  }
+ ]
+}

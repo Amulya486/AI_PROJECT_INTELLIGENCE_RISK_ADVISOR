@@ -1,0 +1,64 @@
+{% extends "base.html" %}{% set title = "Insights Dashboard" %}
+{% block actions %}<div><a class="btn" href="{{ url_for('download', name='insights_summary.md') }}">⬇ Download summary</a></div>{% endblock %}
+{% block body %}{% set h = a.health %}{% set f = a.risks.forecast %}
+{% if s.changes and s.changes.lines %}
+<div class="card changes" id="changes"><h2>What changed in the latest upload</h2>
+<p class="sub">{{ kb.history[-1].time }} · added {{ kb.history[-1].added|join(", ") or "-" }}{% if kb.history[-1].replaced %} · replaced {{ kb.history[-1].replaced|join(", ") }}{% endif %} · knowledge base now {{ kb.history[-1].total_documents }} documents, {{ kb.history[-1].total_chunks }} chunks</p>
+<ul>{% for line in s.changes.lines %}<li class="{{ 'up' if line.startswith(('Blocker resolved','Decision taken','Action done','Risk cleared')) or (line.startswith('Health') and s.changes.health.delta > 0) else 'down' if line.startswith(('New blocker','New risk','Action now overdue')) or (line.startswith('Health') and s.changes.health.delta < 0) else '' }}">{{ line }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<div id="dashboard" class="grid g4 section-gap">
+  <div class="card kpi"><div class="l">Project health</div><div class="v">{{ h.overall }}<small style="font-size:1rem">/100</small></div><span class="badge {{ h.label|cls }}">{{ h.label }}</span>{% if s.changes and s.changes.health %}<div class="s">{{ "%+d"|format(s.changes.health.delta) }} since last upload</div>{% endif %}</div>
+  <div class="card kpi"><div class="l">Delivery forecast</div><div class="v" style="font-size:1.3rem">{{ f.status if ins.total else "No task list" }}</div><div class="s">{% if f.days_left is not none %}{{ f.days_left }} days to {{ f.final_deadline }}{% endif %}</div></div>
+  <div class="card kpi"><div class="l">Risks</div><div class="v">{{ a.risks.risks|length }}</div><div class="s">{{ a.documents.risk_register|selectattr("rating","equalto","High")|list|length }} rated High</div></div>
+  <div class="card kpi"><div class="l">Open blockers · decisions</div><div class="v">{{ ins.open_issues|length }} · {{ ins.pending|length }}</div><div class="s">{{ ins.decided|length }} decision(s) taken</div></div>
+</div>
+
+<div class="grid g3 section-gap">
+  <div class="card" id="health-card"><h2>Health score</h2><p class="sub">0.3 scope + 0.4 timeline + 0.3 blockers</p>
+    <div><div class="gauge" style="--p:{{ h.overall }};--c:{{ h.overall|color }}"><div><span><b>{{ h.overall }}</b><br>{{ h.label }}</span></div></div></div>
+    {% for d in h.dimensions %}<div class="dim"><div class="row"><span>{{ d.name }}</span><span>{{ d.score }}</span></div><div class="bar"><i style="width:{{ d.score }}%;background:{{ d.score|color }}"></i></div></div>{% endfor %}</div>
+  <div class="card" id="tasks-card"><h2>Task status</h2><p class="sub">{{ ins.total }} tasks in the task list</p>
+    {% if ins.total %}<div class="row-flex"><div class="donut" style="background:conic-gradient({{ ins.donut }})"><span><em><b>{{ ins.counts["Done"] }}/{{ ins.total }}</b>done</em></span></div>
+    <ul class="legend">{% for b, n in ins.counts.items() %}<li><i style="background:{{ ins.colours[b] }}"></i>{{ b }} <b style="margin-left:auto">{{ n }}</b></li>{% endfor %}</ul></div>
+    <div class="prog" style="margin-top:12px"><span>Work done {{ f.completed_percent }}%</span><span>Time passed {{ f.expected_percent }}%</span></div>
+    {% else %}<p>Upload a CSV task list to see task status.</p>{% endif %}</div>
+  <div class="card" id="heatmap"><h2>Risk heat map</h2><p class="sub">Risk register entries by likelihood × impact</p>
+    <div class="heat"><div class="ax corner">Likelihood ↓<br>Impact →</div>{% for im in ins.levels %}<div class="ax"><b>{{ im }}</b></div>{% endfor %}
+    {% for lk in ins.levels %}{% set row = loop.index0 %}<div class="ax"><b>{{ lk }}</b></div>
+      {% for c in ins.matrix[row] %}<div class="cell {{ c.level }} {{ '' if c.ids else 'empty' }}"><b>{{ c.ids|length }}</b><small>{{ c.ids|join(" ") }}</small></div>{% endfor %}{% endfor %}</div></div>
+</div>
+
+<div class="card section-gap" id="scope-summary"><div class="head" style="margin:0"><div><h2>Scope summary</h2><p class="sub">{{ a.scope.goals|length }} goals · {{ a.scope.milestones|length }} milestones · {{ a.scope.responsibilities|length }} team members · analysis date {{ a.analysis_date }}</p></div><a href="{{ url_for('scope') }}">Details →</a></div>
+  {% if ins.timeline %}<div class="tl"><div class="track"></div><div class="done" style="width:{{ [ins.today_pos,100]|min }}%"></div>
+    <div class="today" style="left:{{ [ins.today_pos,100]|min }}%"><span>Today {{ a.analysis_date }}</span></div>
+    {% for t in ins.timeline %}<div class="ms {{ t.state|cls }}" style="left:{{ t.pos }}%"><i></i><b>{{ t.code }}</b>{{ t.due }}<br><span style="color:var(--muted)">{% if t.days >= 0 %}in {{ t.days }} days{% else %}{{ -t.days }} days ago{% endif %}</span></div>{% endfor %}</div>{% endif %}
+  <div class="grid g2" style="margin-top:6px">
+    <div><b>Goals</b><ul class="goals">{% for g in a.scope.goals %}<li>{{ g.goal }}</li>{% endfor %}</ul>
+      <b>Milestones</b><ul class="goals">{% for t in ins.timeline %}<li><b>{{ t.code }}</b> {{ t.name[t.code|length:] }} — {{ t.due }} <span class="badge {{ 'Done' if t.state == 'Passed' else 'Pending' if t.state == 'Due soon' else '' }}">{{ t.state }}</span></li>{% endfor %}</ul></div>
+    <div><b>Team workload</b> <small style="color:var(--muted)">(tasks per person by status)</small>
+      {% for w in ins.workload %}<div class="work"><div>{{ w.person }}<small>{{ w.role }}</small></div><div class="stack">{% for b, n, pct in w.parts %}<i style="width:{{ pct }}%;background:{{ ins.colours[b] }}" title="{{ b }}: {{ n }}"></i>{% endfor %}</div><b>{{ w.total }}</b></div>{% endfor %}
+      <ul class="legend" style="display:flex;gap:12px;flex-wrap:wrap">{% for b in ins.counts %}<li><i style="background:{{ ins.colours[b] }}"></i>{{ b }}</li>{% endfor %}</ul></div>
+  </div></div>
+
+<div class="grid g2 section-gap">
+  <div class="card" id="top-risks"><div class="head" style="margin:0"><h2>Top risks</h2><a href="{{ url_for('risks') }}">All risks →</a></div>
+  <table class="mini"><tr><th>ID</th><th>Risk</th><th>Rating</th><th>Owner</th></tr>
+  {% for r in ins.top_risks %}<tr><td class="n"><b>{{ r.id }}</b></td><td>{{ r.risk }}<small>{{ r.mitigation }}</small></td><td><span class="badge {{ r.rating }}">{{ r.rating }}</span></td><td>{{ r.owner }}</td></tr>
+  {% else %}<tr><td colspan="4">No risks found.</td></tr>{% endfor %}</table></div>
+  <div class="card" id="open-actions"><div class="head" style="margin:0"><h2>Open action items</h2><a href="{{ url_for('documents') }}#actions">All {{ a.documents.action_items|length }} →</a></div>
+  <p class="sub">{{ ins.open_actions|length }} open · {{ ins.done_actions }} done · overdue first</p>
+  <table class="mini"><tr><th>ID</th><th>Action</th><th>Owner</th><th>Due</th><th>Priority</th></tr>
+  {% for x in ins.open_actions[:7] %}<tr><td class="n"><b>{{ x.id }}</b></td><td>{{ x.action }}{% if x.status == "Overdue" %} <span class="badge Overdue">Overdue</span>{% endif %}</td><td>{{ x.owner }}</td><td class="n">{{ x.due_date }}</td><td><span class="badge {{ x.priority }}">{{ x.priority }}</span></td></tr>
+  {% else %}<tr><td colspan="5">No open action items.</td></tr>{% endfor %}</table></div>
+</div>
+
+<div class="grid g2 section-gap">
+  <div class="card" id="open-blockers"><h2>Open blockers</h2>
+  <table class="mini">{% for i in ins.open_issues %}<tr><td><span class="badge Open">Open</span></td><td>{{ i.issue }}<small>{{ i.sources|join(", ") }}</small></td></tr>{% else %}<tr><td>No open blockers.</td></tr>{% endfor %}</table></div>
+  <div class="card" id="decisions-card"><h2>Decisions</h2>
+  <table class="mini">{% for d in ins.pending %}<tr><td><span class="badge Pending">Pending</span></td><td>{{ d.decision }}<small>{{ d.source }}</small></td></tr>{% endfor %}
+  {% for d in ins.decided %}<tr><td><span class="badge Done">Decided</span></td><td>{{ d.decided_by }}<small>was: {{ d.decision }}</small></td></tr>{% endfor %}
+  {% if not ins.pending and not ins.decided %}<tr><td>No decisions found.</td></tr>{% endif %}</table></div>
+</div>
+{% endblock %}

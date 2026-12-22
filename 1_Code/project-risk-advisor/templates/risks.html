@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% set title = "Risks & Forecast" %}
+{% block body %}{% set f = a.risks.forecast %}{% set has_tasks = kb.task_rows()|length > 0 %}
+<div id="risk" class="grid g4">
+  <div class="card kpi"><div class="l">Forecast</div><div class="v" style="font-size:1.35rem">{{ f.status if has_tasks else "No task list" }}</div></div>
+  <div class="card kpi"><div class="l">Days left</div><div class="v">{{ f.days_left if f.days_left is not none else "-" }}</div><div class="s">final deadline {{ f.final_deadline or "not found" }}</div></div>
+  <div class="card kpi"><div class="l">High risks</div><div class="v">{{ a.risks.risks|selectattr("severity","equalto","High")|list|length }}</div></div>
+  <div class="card kpi"><div class="l">Medium risks</div><div class="v">{{ a.risks.risks|selectattr("severity","equalto","Medium")|list|length }}</div></div>
+</div>
+<div class="card section-gap"><h2>Delivery forecast</h2><p class="sub">Agent 2 · tasks done % compared with time passed %, plus blocked and overdue tasks</p>
+{% if has_tasks %}<p><span class="badge {{ f.status|cls }}">{{ f.status }}</span> {{ f.tasks_done }} tasks done ({{ f.completed_percent }}%), {{ f.expected_percent }}% of the time passed.</p>
+<ul class="reasons">{% for r in f.reasons %}<li>{{ r }}</li>{% endfor %}</ul>{% else %}<p>Upload a CSV task list to get a delivery forecast.</p>{% endif %}</div>
+<div class="card section-gap"><h2>Detected risks</h2><p class="sub">Blocked / overdue tasks, dependency gaps and risk words in the documents. The same problem in several documents is shown once with all sources.</p>
+<table><tr><th>ID</th><th>Severity</th><th>Category</th><th>Risk</th></tr>
+{% for r in a.risks.risks %}<tr><td>{{ r.id }}</td><td><span class="badge {{ r.severity }}">{{ r.severity }}</span></td><td>{{ r.category }}</td><td>{{ r.risk }}<small>{{ r.sources|join(", ") }}</small></td></tr>
+{% else %}<tr><td colspan="4">None found</td></tr>{% endfor %}</table></div>
+{% endblock %}

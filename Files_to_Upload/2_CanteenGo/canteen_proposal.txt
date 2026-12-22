@@ -1,0 +1,12 @@
+CanteenGo - Project Proposal
+Objectives:
+- Let students order canteen food from their phone.
+- Let the canteen staff see new orders on one screen.
+Milestones:
+- M1 Menu and ordering by 15 September 2026
+- M2 Online payment by 30 September 2026
+Team:
+- Asha - backend developer
+- Imran - mobile developer
+Constraints:
+- Payment gateway approval is pending from the college office.

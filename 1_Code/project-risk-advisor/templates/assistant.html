@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% set title = "AI Assistant" %}
+{% block actions %}{% if s.chat %}<form method="post" action="{{ url_for('clear_chat') }}"><button>Clear chat</button></form>{% endif %}{% endblock %}
+{% block body %}
+<div class="card" id="assistant"><h2>✦ AI Project Assistant</h2><p class="sub">RAG-powered Q&amp;A: it retrieves the most relevant passages from your documents and answers only from them. If the documents do not contain the answer, it says so.</p>
+<div class="chips">{% for q in ["Are we on track?", "What are our biggest risks?", "What is blocking us?", "What are the open action items?", "Which decisions are still pending?", "What is our project health score?", "Who is in the team?", "When is M2 due?"] %}
+<form class="inline" method="post" action="{{ url_for('assistant') }}"><input type="hidden" name="q" value="{{ q }}"><button>{{ q }}</button></form>{% endfor %}</div></div>
+<div class="chat section-gap">
+{% for m in s.chat %}<div class="msg user">{{ m.question }}</div>
+<div class="msg bot" {% if loop.last %}id="last"{% endif %}>{% for line in m.answer %}<p>{{ line|md }}</p>{% endfor %}
+<div class="sources">Question type: <b>{{ m.intent|replace("_"," ") }}</b>{% if m.cited %} · Cited: {{ m.cited|join(" · ") }}{% endif %}
+{% if m.sources %}<details><summary>Retrieved passages ({{ m.sources|length }})</summary>{% for p in m.sources %}<div><b>{{ p.score }}</b> {{ p.source }}<pre>{{ p.text }}</pre></div>{% endfor %}</details>{% endif %}</div></div>
+{% else %}<div class="msg bot">Hi! Ask me anything about <b>{{ a.project }}</b>: progress, risks, blockers, action items, decisions, milestones or a team member's work.</div>{% endfor %}
+</div>
+<form class="ask" method="post" action="{{ url_for('assistant') }}"><input name="q" placeholder="Type a question, e.g. What is Neha working on?" autofocus required><button class="primary">Ask</button></form>
+{% endblock %}

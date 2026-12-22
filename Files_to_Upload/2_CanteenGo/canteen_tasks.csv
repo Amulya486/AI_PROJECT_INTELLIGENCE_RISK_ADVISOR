@@ -1,0 +1,6 @@
+Task ID,Task,Assignee,Status,Due Date,Depends On
+C1,Menu screen,Imran,Done,2026-09-08,
+C2,Order API,Asha,Done,2026-09-11,
+C3,Payment gateway setup,Asha,Blocked,2026-09-20,
+C4,Checkout screen,Imran,In Progress,2026-09-25,C3
+C5,Canteen order board,Asha,Not Started,2026-09-10,

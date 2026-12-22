@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% set title = "Upload Documents" %}
+{% block body %}
+<div class="card"><h2>Upload project documents</h2><p class="sub">Any mix of proposal PDFs, SRS documents, meeting notes, progress updates (TXT) and task lists (CSV). Add files one at a time or several together.</p>
+<form id="uploadForm" method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+  {% if kb %}<div class="mode" id="mode">
+    <label><input type="radio" name="mode" value="add" checked> <span><b>Add to {{ a.project }}</b> (incremental update: new meeting notes or progress updates are added to the knowledge base; a file with the same name replaces the old version)</span></label>
+    <label><input type="radio" name="mode" value="new"> <span><b>Start a new project</b> (replace all documents)</span></label></div>{% endif %}
+  <div class="drop"><input type="file" id="files" name="files" multiple accept=".pdf,.docx,.csv,.txt,.md"><label class="btn" for="files">+ Add files</label>
+  <p class="sub" style="margin:10px 0 0">Proposal, SRS, meeting notes, progress update, task list (CSV)</p></div>
+  <ul id="selected" aria-live="polite"></ul>
+  <button class="primary" id="go">{{ "Add & update" if kb else "Upload & analyse" }}</button>
+</form></div>
+
+{% if kb %}
+<div class="card section-gap" id="kb-docs"><h2>Documents in the knowledge base</h2><p class="sub">{{ kb.documents|length }} documents · {{ kb.chunks|length }} chunks (max 80 words each) · {{ kb.vectors.shape[1] }} TF-IDF numbers per chunk</p>
+<table class="mini"><tr><th>File</th><th>Format</th><th>Detected type</th><th>Sections</th><th>Chunks</th></tr>
+{% for d in kb.documents %}<tr><td><b>{{ d.name }}</b></td><td>{{ d.file_type|upper }}</td><td><span class="badge">{{ d.doc_type }}</span></td><td>{{ d.sections|map(attribute="heading")|join(", ") }}</td><td>{{ kb.chunks|selectattr("doc_name","equalto",d.name)|list|length }}</td></tr>{% endfor %}</table></div>
+
+<div class="card section-gap" id="history"><h2>Upload history</h2><p class="sub">Milestone 4 · every upload updates the knowledge base and re-runs all agents automatically</p>
+<table class="mini history"><tr><th>#</th><th>When</th><th>Added</th><th>Replaced</th><th>Chunks</th><th>Knowledge base</th><th>Health</th><th>What changed</th></tr>
+{% for e in kb.history %}<tr><td>{{ loop.index }}</td><td class="n">{{ e.time }}</td><td>{{ e.added|join(", ") or "-" }}</td><td>{{ e.replaced|join(", ") or "-" }}</td><td class="n">+{{ e.new_chunks }} / -{{ e.removed_chunks }}</td><td class="n">{{ e.total_documents }} docs, {{ e.total_chunks }} chunks</td><td>{{ e.health if e.health is defined else "-" }}</td>
+<td>{% if e.changes %}<details><summary>{{ e.changes|length }} change(s)</summary><ul class="reasons">{% for c in e.changes %}<li>{{ c }}</li>{% endfor %}</ul></details>{% else %}{{ e.action }}{% endif %}</td></tr>{% endfor %}</table></div>
+{% endif %}
+
+<div class="grid g2 section-gap">
+  <div class="card" id="samples"><h2>Or load a sample project</h2><p class="sub">Ready-made document sets (files are also in Files_to_Upload/)</p>
+    <form class="inline" method="post" action="{{ url_for('sample', name='bookbuddy') }}"><button>Load BookBuddy (library app)</button></form>
+    <form class="inline" method="post" action="{{ url_for('sample', name='canteengo') }}"><button>Load CanteenGo (canteen app)</button></form>
+    <form class="inline" method="post" action="{{ url_for('sample', name='hostelcare') }}"><button>Load HostelCare (with SRS, 5 files)</button></form>
+    <form class="inline" method="post" action="{{ url_for('sample', name='festflow') }}"><button>Load FestFlow (start, week 6)</button></form>
+    {% if next_update is not none %}<form class="inline" method="post" action="{{ url_for('sample_update', name=s.sample.name) }}"><button class="primary" id="next-update">＋ Add next weekly update (week {{ 7 + next_update }})</button></form>
+    {% elif s.sample and s.sample.name == "festflow" %}<p class="sub">All weekly updates of FestFlow are added.</p>{% endif %}</div>
+  <div class="card"><h2>Current project</h2>
+    {% if kb %}<p>{{ a.project }}: {{ kb.documents|length }} document(s), {{ kb.history|length }} upload(s).</p>
+    <form method="post" action="{{ url_for('reset') }}"><button>Clear project</button></form>
+    {% else %}<p class="sub">Nothing loaded yet.</p>{% endif %}</div>
+</div>
+{% endblock %}
+{% block script %}<script>
+const input=document.getElementById('files'),list=document.getElementById('selected'),go=document.getElementById('go');
+let chosen=[];go.dataset.label=go.textContent;
+function show(){
+  const dt=new DataTransfer(); chosen.forEach(f=>dt.items.add(f)); input.files=dt.files;
+  list.replaceChildren(...chosen.map((f,i)=>{
+    const li=document.createElement('li'),name=document.createElement('span'),x=document.createElement('button');
+    name.textContent=f.name; x.type='button'; x.textContent='Remove';
+    x.onclick=()=>{chosen.splice(i,1);show()}; li.append(name,x); return li;}));
+  go.textContent=go.dataset.label+(chosen.length?' ('+chosen.length+')':'');
+}
+input.addEventListener('change',()=>{for(const f of input.files){chosen=chosen.filter(c=>c.name!==f.name);chosen.push(f)} show();});
+</script>{% endblock %}

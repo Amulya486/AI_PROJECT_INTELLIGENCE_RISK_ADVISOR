@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% set title = "Scope & Deliverables" %}
+{% block body %}{% set sc = a.scope %}
+<div id="scope" class="grid g2">
+  <div class="card"><h2>Goals</h2><p class="sub">Agent 1 · lines in an Objectives / Goals section</p>
+  <table>{% for g in sc.goals %}<tr><td>{{ g.goal }}<small>{{ g.source }}</small></td></tr>{% else %}<tr><td>None found</td></tr>{% endfor %}</table></div>
+  <div class="card"><h2>Milestones</h2><p class="sub">Lines in a Milestones section that contain a date</p>
+  <table><tr><th>Milestone</th><th>Due</th></tr>{% for m in sc.milestones %}<tr><td><b>{{ m.milestone }}</b><small>{{ m.source }}</small></td><td>{{ m.due_date }}</td></tr>{% else %}<tr><td colspan="2">None found</td></tr>{% endfor %}</table></div>
+</div>
+<div class="card section-gap"><h2>Responsibilities</h2><p class="sub">Team roles + tasks assigned in the task list</p>
+<div class="grid g3">{% for p in sc.responsibilities %}<div class="card" style="background:#fafbff"><b>{{ p.person }}</b> <span class="badge">{{ p.role or "role not stated" }}</span>
+<ul class="reasons">{% for t in p.tasks %}<li>{{ t }}</li>{% else %}<li>no tasks</li>{% endfor %}</ul></div>{% else %}<p>None found</p>{% endfor %}</div></div>
+<div class="card section-gap"><h2>Timeline</h2><p class="sub">Milestone and task due dates in order</p>
+<table><tr><th>Date</th><th>Event</th><th>Type</th></tr>{% for e in sc.timeline %}<tr><td>{{ e.date }}</td><td>{{ e.event }}</td><td><span class="badge">{{ e.type }}</span></td></tr>{% else %}<tr><td colspan="3">None found</td></tr>{% endfor %}</table></div>
+{% endblock %}

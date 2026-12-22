@@ -1,0 +1,12 @@
+BookBuddy Progress Update
+Date: 2026-04-08
+
+Completed:
+- Neha fixed the login screen bug.
+- Ravi emailed the librarian about database access.
+
+Blockers:
+- Access to the library database is still pending approval.
+
+Next Steps:
+- Neha will start the reservation screen.

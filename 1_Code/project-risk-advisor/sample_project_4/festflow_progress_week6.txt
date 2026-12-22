@@ -1,0 +1,36 @@
+FestFlow Progress Update - Week 6
+Date: 2027-01-15
+Prepared by: Rahul (team lead)
+
+Summary:
+- M1 Registration API and database is almost ready; only the e-pass QR code service is left.
+- The mobile app screen designs are finished and the first screens are built.
+- Work on the coordinator portal has started.
+- Cloud hosting is the biggest open problem this week.
+
+Completed:
+- Rahul fixed the double booking of the last seat.
+- Meera finished the mobile app screen designs.
+- Sameer wrote the test plan.
+- Ananya finished the event list and schedule screen.
+- Rahul sent a follow-up email to the IT department about cloud hosting.
+- Vikram started the coordinator login and event editor.
+
+In Progress:
+- Rahul is building the e-pass QR code service.
+- Ananya is building the event registration screen.
+- Vikram is building the coordinator login and event editor.
+- Meera is designing the coordinator portal.
+- Sameer is testing the registration API. About 60% of the API tests are written.
+
+Blockers:
+- Approval for hosting on the college cloud server is still pending from the IT department, so the cloud server setup cannot start.
+
+Risks:
+- Internal semester exams run from 1 February to 6 February 2027, just before M2.
+- The e-pass QR code service is behind schedule because the double booking fix took two extra days.
+
+Next Steps:
+- Rahul will finish the e-pass QR code service by 2027-01-19.
+- Meera will finish the coordinator portal designs by 2027-01-19.
+- Decide with Prof. Iyer how volunteers sign in on the scanner app.

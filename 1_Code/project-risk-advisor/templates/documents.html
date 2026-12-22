@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% set title = "Generated Documents" %}
+{% block actions %}<div><a class="btn" href="{{ url_for('download', name='generated_documents.md') }}">⬇ All documents (.md)</a></div>{% endblock %}
+{% block body %}{% set d = a.documents %}
+<div class="tabs" id="generated"><a href="#stories" class="on">📘 User stories {{ d.user_stories|length }}</a><a href="#register">⚠ Risk register {{ d.risk_register|length }}</a><a href="#actions">✔ Action items {{ d.action_items|length }}</a></div>
+<div class="card" id="stories"><div class="head" style="margin:0"><div><h2>User stories</h2><p class="sub">Agent 4 · one per project goal: As a &lt;role&gt;, I want &lt;goal&gt;, so that &lt;benefit&gt;. Acceptance criteria come from related tasks and milestones.</p></div><a class="btn" href="{{ url_for('download', name='user_stories.csv') }}">⬇ CSV</a></div>
+<table><tr><th>ID</th><th>User story</th><th>Acceptance criteria</th><th>Priority</th><th>Status</th></tr>
+{% for s in d.user_stories %}<tr><td class="n"><b>{{ s.id }}</b></td><td>{{ s.story }}<small>{{ s.source }}</small></td><td><ul class="reasons" style="margin:0">{% for c in s.acceptance_criteria %}<li>{{ c }}</li>{% endfor %}</ul></td><td><span class="badge {{ s.priority|cls }}">{{ s.priority }}</span></td><td><span class="badge {{ s.status|cls }}">{{ s.status }}</span></td></tr>
+{% else %}<tr><td colspan="5">No goals found, so no user stories could be generated.</td></tr>{% endfor %}</table></div>
+<div class="card section-gap" id="register"><div class="head" style="margin:0"><div><h2>Risk register</h2><p class="sub">Every detected risk with likelihood × impact rating, owner and mitigation</p></div><a class="btn" href="{{ url_for('download', name='risk_register.csv') }}">⬇ CSV</a></div>
+<table><tr><th>ID</th><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Rating</th><th>Owner</th><th>Mitigation</th></tr>
+{% for r in d.risk_register %}<tr><td class="n"><b>{{ r.id }}</b></td><td>{{ r.risk }}<small>{{ r.category }} · {{ r.source }}</small></td><td class="n">{{ r.likelihood }}</td><td class="n">{{ r.impact }}</td><td><span class="badge {{ r.rating }}">{{ r.rating }}</span></td><td>{{ r.owner }}</td><td>{{ r.mitigation }}</td></tr>
+{% else %}<tr><td colspan="7">No risks found.</td></tr>{% endfor %}</table></div>
+<div class="card section-gap" id="actions"><div class="head" style="margin:0"><div><h2>Committed action items</h2><p class="sub">From meeting notes and progress updates, plus a follow-up for every open issue nobody owns yet</p></div><a class="btn" href="{{ url_for('download', name='action_items.csv') }}">⬇ CSV</a></div>
+<table><tr><th>ID</th><th>Action</th><th>Owner</th><th>Target</th><th>Status</th><th>Priority</th></tr>
+{% for x in d.action_items %}<tr><td class="n"><b>{{ x.id }}</b></td><td>{{ x.action }}{% if x.proof %}<small>Proof: {{ x.proof }}</small>{% endif %}</td><td>{{ x.owner }}</td><td>{{ x.due_date }}</td><td><span class="badge {{ x.status }}">{{ x.status }}</span></td><td>{% if x.priority != "-" %}<span class="badge {{ x.priority }}">{{ x.priority }}</span>{% else %}-{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No action items found.</td></tr>{% endfor %}</table></div>
+{% endblock %}

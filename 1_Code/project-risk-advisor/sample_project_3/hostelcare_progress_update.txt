@@ -1,0 +1,37 @@
+HostelCare Progress Update - Week 8
+Date: 2026-10-26
+Prepared by: Arjun (team lead)
+
+Summary:
+- M1 Complaint API and database was delivered on time.
+- M2 Student mobile app is due on 31 October and the main screens are ready.
+- Work on M3 Warden web dashboard and reports has started.
+- The project is slightly behind schedule because of the SMS gateway and the photo upload work.
+
+Completed:
+- Arjun fixed the complaint API crash for empty room numbers.
+- Priya finished the raise complaint screen.
+- Kiran shared the warden dashboard design with the chief warden.
+- Sneha wrote test cases for the mobile app.
+- Arjun sent a reminder email to the IT cell about the SMS gateway.
+- Kiran finished the warden login and dashboard layout.
+
+In Progress:
+- Arjun is building the photo upload API.
+- Priya is working on the my complaints list screen.
+- Kiran is building the page for assigning complaints to workers.
+- Sneha is testing the complaint API. About 70% of the API tests are written.
+
+Blockers:
+- The SMS gateway approval from the IT cell is still pending, so the SMS notification service cannot be finished.
+- The test server runs out of disk space when many photos are uploaded.
+
+Risks:
+- Diwali holidays (7 to 10 November) and end-semester exams (16 to 21 November) fall before the final demo.
+- The photo capture screen is late because the photo upload API is not finished.
+
+Next Steps:
+- Arjun will finish the photo upload API by 2026-10-30.
+- Kiran will start the monthly reports page after the assign page is done.
+- Sneha will plan the user acceptance session with two wardens by 2026-11-12.
+- Decide with Dr. Rao whether to ask for more server space or compress the photos.
